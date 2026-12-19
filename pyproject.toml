@@ -1,0 +1,93 @@
+[project]
+name = "argdex"
+dynamic = ["version"]
+description = "Python client for the argdex market data API (REST and live streams)"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "kthrwx" }]
+keywords = ["market data", "finance", "quant", "polars", "arrow"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "Typing :: Typed",
+]
+dependencies = [
+    "httpx>=0.28",
+    "msgspec>=0.19",
+    "polars>=1.40",
+    "websockets>=15",
+]
+
+[project.optional-dependencies]
+pandas = ["pandas>=2.2", "pyarrow>=18"]
+
+[project.urls]
+Repository = "https://github.com/kthrwx/argdex"
+Documentation = "https://github.com/kthrwx/argdex/tree/main/sdk#readme"
+
+[dependency-groups]
+dev = [
+    "pytest>=9",
+    "anyio>=4",
+    "ruff>=0.15",
+    "pyright>=1.1.400",
+    "pandas>=2.2",
+    "pyarrow>=18",
+    "pandas-stubs>=3.1.2.261202",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/argdex/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/argdex"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--strict-markers", "--strict-config", "-ra"]
+xfail_strict = true
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF", "C4", "PT", "PIE", "RET", "ASYNC", "S", "N", "D"]
+ignore = [
+    "D100", "D104", "D105", "D107",  # module/package/magic/__init__ docstrings
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D", "S101", "S105", "S106"]
+
+[tool.pyright]
+include = ["src", "tests"]
+pythonVersion = "3.13"
+typeCheckingMode = "strict"
+venvPath = "."
+venv = ".venv"
+
+[[tool.pyright.executionEnvironments]]
+root = "tests"
+reportPrivateUsage = false
+
+[[tool.pyright.executionEnvironments]]
+root = "src"
